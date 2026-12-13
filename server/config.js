@@ -14,4 +14,5 @@ module.exports = {
   timeoutMs: 3000,
   slowThresholdMs: 1000,
   historyLimit: 20,
+  checkIntervalMs: 30000,
 };
