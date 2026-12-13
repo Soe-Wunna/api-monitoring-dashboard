@@ -1,8 +1,13 @@
+const config = require('./config');
 const {
   host, port, endpoints, timeoutMs, slowThresholdMs, historyLimit,
-} = require('./config');
+} = config;
 
-function createMonitor({ request = fetch, now = () => performance.now() } = {}) {
+function createMonitor({
+  request = fetch,
+  now = () => performance.now(),
+  slowThresholdsByEndpoint = config.slowThresholdsByEndpoint,
+} = {}) {
   const history = new Map(endpoints.map((endpoint) => [endpoint, []]));
 
   async function checkEndpoint(endpoint) {
@@ -26,7 +31,8 @@ function createMonitor({ request = fetch, now = () => performance.now() } = {}) 
       if (!response.ok) {
         status = 'Down';
       } else {
-        status = elapsedMs < slowThresholdMs ? 'Healthy' : 'Slow';
+        const thresholdMs = slowThresholdsByEndpoint[endpoint] ?? slowThresholdMs;
+        status = elapsedMs < thresholdMs ? 'Healthy' : 'Slow';
       }
     } catch {
       elapsedMs = now() - startedAt;
