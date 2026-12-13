@@ -1,0 +1,84 @@
+:root {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  color: #eaf1fc;
+  background: #0b1220;
+  color-scheme: dark;
+  --panel: #111c2e;
+  --border: #26354b;
+  --muted: #a4b3c9;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+button, select { font: inherit; }
+button:focus-visible, select:focus-visible, .table-scroll:focus-visible {
+  outline: 2px solid #8ccaff;
+  outline-offset: 3px;
+}
+
+.dashboard { width: min(1120px, calc(100% - 48px)); margin: 36px auto; }
+.dashboard-header, .chart-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.55rem, 3.2vw, 2.15rem); line-height: 1.15; letter-spacing: -.035em; }
+h2 { font-size: 1rem; letter-spacing: -.01em; }
+.dashboard-header p, .chart-header p { color: var(--muted); font-size: .85rem; margin-top: 6px; }
+.dashboard-header strong { color: #eaf1fc; margin-left: 6px; font-weight: 600; }
+
+.refresh {
+  color: #eff7ff; background: #215cb2; border: 1px solid #3978cc; border-radius: 8px;
+  padding: 8px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; font-size: .88rem; font-weight: 650;
+}
+.refresh:hover:not(:disabled) { background: #286bc8; }
+.refresh:disabled { opacity: .7; cursor: wait; }
+.refresh-icon { display: inline-block; font-size: 1.2rem; line-height: 1; }
+.spinning { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinning { animation: none; } }
+
+.monitor-feedback { margin: 16px 0; }
+.notice {
+  background: #132849; color: #c3dcff; padding: 8px 12px; border-radius: 8px; font-size: .85rem;
+  border: 1px solid #2b4872;
+}
+.notice.error { background: #321e2d; color: #ffbcc9; border-color: #6a3548; }
+
+.summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.summary-card, .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+.summary-card { padding: 12px 16px; }
+.summary-card strong { display: block; margin-top: 6px; font-size: 1.6rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.status-name { display: flex; align-items: center; gap: 8px; color: var(--status); font-size: .86rem; font-weight: 650; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.healthy { --status: #6be3ab; --tint: #173b36; }
+.slow { --status: #ffd184; --tint: #403322; }
+.down { --status: #ff9aab; --tint: #432938; }
+.timeout { --status: #d3b6ff; --tint: #352b50; }
+
+.panel { margin-top: 14px; }
+.panel-header { padding: 12px 16px; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; text-align: left; border-collapse: collapse; font-size: .85rem; white-space: nowrap; }
+thead { color: var(--muted); background: #152238; }
+th, td { padding: 7px 16px; border-top: 1px solid var(--border); }
+thead th { font-weight: 600; }
+tbody td { font-variant-numeric: tabular-nums; }
+tbody td:last-child { color: var(--muted); }
+code { color: #c6dbf4; font-family: Consolas, monospace; font-weight: 400; }
+.status-label {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  background: var(--tint); color: var(--status); font-size: .78rem; font-weight: 650;
+}
+
+.endpoint-select { color: var(--muted); display: flex; gap: 8px; align-items: center; font-size: .82rem; }
+select { color: #eaf1fc; background: #152238; border: 1px solid #354969; border-radius: 7px; padding: 6px 8px; }
+.chart-area { height: 192px; margin: 0 16px 10px; }
+.empty { color: var(--muted); text-align: center; padding: 20px; font-size: .88rem; }
+.chart-area > .empty { display: grid; place-items: center; height: 100%; }
+
+@media (max-width: 640px) {
+  .dashboard { width: calc(100% - 24px); margin: 20px auto; }
+  .dashboard-header, .chart-header { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+  .summary { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .panel-header, .summary-card, th, td { padding-left: 12px; padding-right: 12px; }
+}
