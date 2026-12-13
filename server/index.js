@@ -1,8 +1,7 @@
 const express = require('express');
+const { host, port } = require('./config');
 
 const app = express();
-const host = '127.0.0.1';
-const port = 3000;
 
 app.get('/demo/healthy', (req, res) => {
   res.sendStatus(200);
